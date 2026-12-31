@@ -1,18 +1,18 @@
 /* ============================================================
    SUNRISE PLUMBING: FORM JS
-   Validation, accessible errors, demo thank-you modal
+   Validation, accessible errors, and an honest "nothing was sent" message
 
    DEMO MODE: nothing is sent anywhere. To make the form live,
-   replace the setTimeout in the submit handler with a fetch() to
+   replace the last step of the submit handler with a fetch() to
    your form service (Formspree, Web3Forms, Netlify Forms, or your
-   own endpoint) and show the modal when it succeeds.
+   own endpoint) and change the message in contact.html.
    ============================================================ */
 
 (function () {
   'use strict';
 
   var form = document.getElementById('contact-form');
-  var modal = document.getElementById('thank-you-modal');
+  var sent = document.getElementById('sent');
   if (!form) return;
 
   var status = document.getElementById('form-status');
@@ -86,56 +86,15 @@
     var trap = form.elements.company;
     if (trap && trap.value) { form.reset(); return; }
 
-    var btn = form.querySelector('[type="submit"]');
-    var originalHTML = btn.innerHTML;
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Sending';
-
-    /* Demo only: pretend to send, then show the thank-you modal */
-    setTimeout(function () {
-      btn.disabled = false;
-      btn.innerHTML = originalHTML;
-      form.reset();
-      openModal(btn);
-    }, 700);
+    form.hidden = true;
+    sent.hidden = false;
+    sent.focus();
   });
 
-  /* Modal with focus trap, Escape to close, and focus returned afterwards */
-  var lastFocus = null;
-
-  function openModal(returnTo) {
-    if (!modal) return;
-    lastFocus = returnTo || document.activeElement;
-    modal.classList.add('active');
-    document.body.classList.add('modal-open');
-    var heading = modal.querySelector('h2');
-    heading.setAttribute('tabindex', '-1');
-    heading.focus();
-    document.addEventListener('keydown', onModalKey);
-  }
-
-  function closeModal() {
-    modal.classList.remove('active');
-    document.body.classList.remove('modal-open');
-    document.removeEventListener('keydown', onModalKey);
-    if (lastFocus) lastFocus.focus();
-  }
-
-  function onModalKey(e) {
-    if (e.key === 'Escape') { closeModal(); return; }
-    if (e.key !== 'Tab') return;
-    var items = modal.querySelectorAll('a[href], button:not([disabled])');
-    var first = items[0];
-    var last = items[items.length - 1];
-    if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement) || document.activeElement.tagName === 'H2')) {
-      e.preventDefault(); last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault(); first.focus();
-    }
-  }
-
-  if (modal) {
-    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-    modal.querySelectorAll('[data-close-modal]').forEach(function (b) { b.addEventListener('click', closeModal); });
-  }
+  sent.querySelector('[data-again]').addEventListener('click', function () {
+    form.reset();
+    sent.hidden = true;
+    form.hidden = false;
+    form.elements.name.focus();
+  });
 })();
