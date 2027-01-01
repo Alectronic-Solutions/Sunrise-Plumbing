@@ -16,7 +16,7 @@
   /* Chat. Answers come from one shared Cloudflare Worker, which holds the limits and reads this
      site's facts from chat-profile.json. Nothing is saved: closing the tab ends the conversation. */
   var URL_ = 'https://demo-chat-preview.alecit-b101.workers.dev/chat', SITE = 'sunrise-plumbing';
-  var STARTERS = ['My water heater is leaking. What do I do?', 'What does it cost to clear a drain?', 'How fast can you get to Round Rock?'];
+  var STARTERS = ['My water heater is leaking. What do I do?', 'What does it cost to clear a drain?', 'How fast can you get to Lockeford?'];
   var talk = [{ role: 'assistant', content: 'Tell me what you see, hear or smell. I can tell you what to shut off, what it usually costs and how soon someone could be there.' }];
   var box, log, input, title, send, waiting = false, opener;
   var phone = function () { return matchMedia('(max-width:767px)').matches; };
@@ -50,7 +50,7 @@
       body: JSON.stringify({ site: SITE, messages: talk.filter(function (m) { return m.role !== 'error'; }).slice(-8) }) })
       .then(function (r) { return r.json(); })
       .then(function (b) { return b.reply ? { role: 'assistant', content: b.reply } : { role: 'error', content: b.error || 'I could not answer just now. Please try again in a moment.' }; })
-      .catch(function () { return { role: 'error', content: 'The chat could not connect. Check your connection, or call (512) 555-0100.' }; })
+      .catch(function () { return { role: 'error', content: 'The chat could not connect. Check your connection, or call (209) 555-0160.' }; })
       .then(function (m) { talk.push(m); waiting = false; render(); });
   }
   function fit() { var v = visualViewport; if (v && box.open && phone()) { box.style.height = v.height + 'px'; box.style.top = v.offsetTop + 'px'; } }

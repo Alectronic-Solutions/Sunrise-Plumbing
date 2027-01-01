@@ -18,7 +18,7 @@
   var status = document.getElementById('form-status');
   var params = new URLSearchParams(window.location.search);
 
-  /* Pre-fill from links like contact.html?service=drain-cleaning&area=round-rock */
+  /* Pre-fill from links like contact.html?service=drain-cleaning&area=elk-grove */
   var service = params.get('service');
   var serviceField = form.querySelector('#service');
   if (service && serviceField && serviceField.querySelector('option[value="' + CSS.escape(service) + '"]')) {
@@ -27,7 +27,7 @@
   var area = params.get('area');
   var addressField = form.querySelector('#address');
   if (area && addressField && !addressField.value) {
-    addressField.value = area.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }) + ', TX';
+    addressField.value = area.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }) + ', CA';
   }
 
   /* Validation rules. Return an error message, or '' when the value is fine. */
@@ -35,7 +35,7 @@
     name:  function (v) { return v.trim().length >= 2 ? '' : 'Enter your name.'; },
     phone: function (v) {
       var digits = v.replace(/\D/g, '');
-      return digits.length >= 10 && digits.length <= 11 ? '' : 'Enter a 10-digit phone number, like 512-555-0100.';
+      return digits.length >= 10 && digits.length <= 11 ? '' : 'Enter a 10-digit phone number, like 209-555-0160.';
     },
     email: function (v) {
       return !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Check the email address. It should look like name@example.com.';

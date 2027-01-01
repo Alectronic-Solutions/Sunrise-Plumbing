@@ -234,3 +234,11 @@ form{margin-top:1.5rem}.form-group{margin-bottom:1.25rem}.form-label{display:blo
 @keyframes drop{from{translate:0 -9%}to{translate:0 9%}}
 @keyframes stamp{from{rotate:-9deg;scale:1.5}}
 @media print{.sample-bar,.top,.bar,.ask,.chat,.end,.still,.foot,.acts,.side{display:none}.head{color:#000}.head h1{color:#000}.head__img{display:none}}
+
+/* Soft rules. A strong rule starts cold-water blue and thins out to nothing; a light one fades before the edge. */
+.times,.faq,.rules,.guide-toc,.steps li,.areas li,.guide-step{border-top-width:2px;border-image:linear-gradient(90deg,var(--cold),rgb(11 112 184/.28) 45%,transparent) 1}
+.times li,.faq details,.rules div,.guide-toc li,.svc li+li,.side li,.side dl div{border-image:linear-gradient(90deg,#C3CED8,#D3DBE3 55%,transparent) 1}
+.drawer a{border-image:linear-gradient(90deg,rgb(255 255 255/.3),transparent) 1}
+.data-table thead th{border-bottom-color:#8DB7D6}.data-table tbody th,.data-table td{border-bottom-color:#DCE3EA}
+.guide-step--danger{border-width:4px;border-image:none}
+@media (forced-colors:active){.times,.faq,.rules,.guide-toc,.steps li,.areas li,.guide-step,.times li,.faq details,.rules div,.guide-toc li,.svc li+li,.side li,.side dl div,.drawer a{border-image:none}}
