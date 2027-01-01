@@ -85,11 +85,32 @@
     root.classList.toggle('is-still', paused);
     buttons.forEach(function (b) { b.textContent = paused ? 'Play motion' : 'Pause motion'; });
     waters.forEach(function (w) { paused || calm.matches ? w.clear() : w.wake(); });
+    roll();
   }
   function pauseIn(el) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'still'; buttons.push(b); el.append(b);
     b.addEventListener('click', function () { paused = !paused; try { localStorage.setItem(KEY, paused ? '1' : '0'); } catch (e) {} label(); });
   }
+
+  /* The opening film. The page paints with a still of its first frame, and the film is fetched once
+     everything else has loaded. Phones get their own upright file. Never with data saver on. */
+  var film = document.querySelector('.opening__video'), filmOn = false, filmNear = true;
+  function roll() {
+    if (!film || !filmOn) return;
+    if (!filmNear || paused || calm.matches || document.hidden) { film.pause(); return; }
+    if (!film.src) {
+      var av1 = film.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably';
+      film.src = film.dataset.src + (matchMedia('(max-width: 767px)').matches ? '-phone.mp4' : av1 ? '.av1.mp4' : '.mp4');
+    }
+    film.muted = true; var go = film.play(); if (go) go.catch(function () {});
+  }
+  if (film && !(navigator.connection && navigator.connection.saveData)) {
+    film.addEventListener('playing', function () { film.classList.add('is-on'); });
+    new IntersectionObserver(function (e) { filmNear = e[e.length - 1].isIntersecting; roll(); }).observe(film);
+    var begin = function () { setTimeout(function () { filmOn = true; roll(); }, 900); };
+    if (document.readyState === 'complete') begin(); else addEventListener('load', begin);
+  }
+  if (film) pauseIn(film.closest('.opening'));
 
   var tour = document.getElementById('tour');
   if (tour) {
