@@ -94,13 +94,21 @@
 
   /* The opening film. The page paints with a still of its first frame, and the film is fetched once
      everything else has loaded. Phones get their own upright file. Never with data saver on. */
-  var film = document.querySelector('.opening__video'), filmOn = false, filmNear = true;
+  var film = document.querySelector('.opening__video'), filmOn = false, filmNear = true, filmAsked = false;
   function roll() {
     if (!film || !filmOn) return;
     if (!filmNear || paused || calm.matches || document.hidden) { film.pause(); return; }
     if (!film.src) {
+      if (filmAsked) return;
+      filmAsked = true;
       var av1 = film.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably';
-      film.src = film.dataset.src + (matchMedia('(max-width: 767px)').matches ? '-phone.mp4' : av1 ? '.av1.mp4' : '.mp4');
+      var url = film.dataset.src + (matchMedia('(max-width: 767px)').matches ? '-phone.mp4' : av1 ? '.av1.mp4' : '.mp4');
+      // Safari only plays a video it can read in pieces, and Cloudflare Pages sends whole files.
+      // Handing it over from memory works everywhere. If that fails, try the plain address.
+      fetch(url).then(function (r) { if (!r.ok) throw r; return r.blob(); })
+        .then(function (b) { return URL.createObjectURL(b); }, function () { return url; })
+        .then(function (s) { film.src = s; roll(); });
+      return;
     }
     film.muted = true; var go = film.play(); if (go) go.catch(function () {});
   }
