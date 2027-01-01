@@ -206,4 +206,31 @@ form{margin-top:1.5rem}.form-group{margin-bottom:1.25rem}.form-label{display:blo
 .pg-casing,.pg-pipe,.pg-water{fill:none}.pg-casing{stroke:#0A4F82;stroke-width:30}.pg-pipe{stroke:#2C8FD6;stroke-width:22}.pg-collar{fill:#8CCBEB}.pg-hub{fill:#2C8FD6;stroke:#0A4F82;stroke-width:3}.pg-water,.pg-water-hub{opacity:0;transition:opacity .18s}.pg-water{stroke:#C9F0FF;stroke-width:10}.pg-water-hub{fill:#C9F0FF}.is-wet .pg-water,.is-wet .pg-water-hub{opacity:1;transition-delay:var(--delay,0ms)}
 .pipe-game__end{display:flex;align-items:center;font-weight:700}.pipe-game__end--in{grid-column:1}.pipe-game__end--out{grid-column:7;padding-left:.5rem}.pipe-game__end.is-wet{color:#8CCBEB}.pipe-game__bar{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:1.2rem}.pipe-game__stats span:not([data-best]){margin:0 .5rem}.pipe-game__win{margin-top:1.2rem}.pipe-game__win-title{font-weight:800;font-size:1.5rem}.btn-group{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+/* Close-ups on the service pages. With a mouse, the picture leans in toward the pointer (life.js). */
+.prose>.look{max-width:none;margin:3rem 0}.look__pic{overflow:hidden;aspect-ratio:16/9;background:#1a120d}.look__pic img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transform-origin:var(--x,50%) var(--y,50%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}.look__pic.is-near img{--z:1.9;cursor:zoom-in}.look figcaption{margin-top:.9rem;font-weight:700;font-size:1.125rem;max-width:36rem;color:var(--night)}
+
+/* One line over a dark bedroom, on the About page. */
+.late{position:relative;display:grid;align-items:end;min-height:min(46rem,92svh);overflow:clip;isolation:isolate;background:#120d0a;color:#fff}.late__pic{position:absolute;inset:-9% 0;z-index:-1}.late__pic img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}.late::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgb(13 16 24/.92),rgb(13 16 24/.62) 42%,rgb(13 16 24/0) 78%)}.late p{max-width:19ch;padding-bottom:clamp(2.5rem,6vw,5rem);font-weight:800;font-stretch:112%;font-size:clamp(1.9rem,1.2rem + 3vw,3.9rem);line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+
+/* Coming into view: things rise up out of a blur, like something seen through water. It follows the scroll and
+   is done by the time a line is a fifth of the way up the screen. No opacity, so nothing is ever invisible, and
+   browsers without scroll timelines, print and reduced motion all get the finished page. */
+@media screen and (prefers-reduced-motion:no-preference){
+/* The heading picture changes into the next page's picture (the rule that turns this on is above). */
+.head__img{view-transition-name:head}
+@supports (animation-timeline:view()){
+.band h2,.prose h2,.end h2,.two>p,.two>div,.steps li,.areas li,.svc li,.guide-toc,.faq details,.related-grid a,.look figcaption,.offer,.data-table tbody tr,.prose ul:not([class]) li,.prose ol:not([class]) li{animation:surface linear both;animation-timeline:view();animation-range:entry 0% cover 20%}
+.band h2,.end h2{--up:5rem;--b:14px}
+.steps li:nth-child(2),.areas li:nth-child(3n+2){animation-range:entry 12% cover 25%}.steps li:nth-child(3),.areas li:nth-child(3n){animation-range:entry 24% cover 30%}
+.look__pic{animation:open linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
+.look__pic img{animation:sink linear both;animation-timeline:view()}
+.late__pic{animation:drop linear both;animation-timeline:view()}.late p{--up:6rem;--b:16px;animation:surface linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+.offer strong{display:inline-block;animation:stamp linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+:is(.svc li,.faq details,.areas li,.related-grid a,.two>div,.guide-toc):focus-within,.related-grid a:focus{animation:none}
+}}
+@keyframes surface{from{filter:blur(var(--b,7px));translate:0 var(--up,2.4rem)}}
+@keyframes open{from{clip-path:inset(18% 12% 0 12%)}to{clip-path:inset(0)}}
+@keyframes sink{from{translate:0 -7%;scale:1.16}to{translate:0 7%;scale:1.16}}
+@keyframes drop{from{translate:0 -9%}to{translate:0 9%}}
+@keyframes stamp{from{rotate:-9deg;scale:1.5}}
 @media print{.sample-bar,.top,.bar,.ask,.chat,.end,.still,.foot,.acts,.side{display:none}.head{color:#000}.head h1{color:#000}.head__img{display:none}}

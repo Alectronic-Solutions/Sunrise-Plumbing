@@ -154,6 +154,16 @@
     read.textContent = ((H - 1) % 12 + 1) + ':' + (m < 10 ? '0' : '') + m + (H < 24 ? ' p.m.' : ' a.m.');
   }
 
+  /* A closer look: the picture leans in toward the mouse. */
+  all('.look__pic').forEach(function (p) {
+    p.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse' || calm.matches) return;
+      var r = p.getBoundingClientRect(); p.classList.add('is-near');
+      p.style.setProperty('--x', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); p.style.setProperty('--y', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+    p.addEventListener('pointerleave', function () { p.classList.remove('is-near'); });
+  });
+
   /* One-time draws: bars, coupons. They are finished already if this never runs. */
   if (!calm.matches && window.IntersectionObserver) {
     var once = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('is-waiting'); once.unobserve(e.target); } }); }, { rootMargin: '0px 0px -12% 0px' });
