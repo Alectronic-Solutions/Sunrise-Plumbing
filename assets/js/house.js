@@ -63,6 +63,7 @@
     var views = VIEWS[set], i = Math.min(Math.floor(at), views.length - 2), t = at - i, a = fit(views[i]), b = fit(views[i + 1]);
     var w = a[2] * Math.pow(b[2] / a[2], t), u = Math.abs(b[2] - a[2]) < .001 ? t : (w - a[2]) / (b[2] - a[2]), h = w * a[3] / a[2];
     var win = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, w, h];
+    window.houseView = win; // life.js draws water in the same window
     ctx.globalAlpha = 1; ctx.fillStyle = '#1a120d'; ctx.fillRect(0, 0, canvas.width, canvas.height);
     put(base, [0, 0, 1], win, 1);
     [i, i + 1].forEach(function (n) { if (close[n]) put(close[n], views[n], win, Math.max(0, Math.min(1, 1.5 - 3 * Math.abs(at - n)))); });
