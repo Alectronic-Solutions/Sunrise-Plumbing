@@ -11,7 +11,8 @@
   var still = matchMedia('(prefers-reduced-motion: reduce)'), tall = matchMedia('(max-aspect-ratio: 1/1)');
   // One row for each stop: left, top, width, height (in picture widths), then the point to keep in view.
   var VIEWS = {d:[[0,0,1,0.5647,0.5,0.4],[0.0611,0.0,0.4333,0.2708,0.62,0.45],[0.0389,0.1833,0.3556,0.2222,0.6,0.5],[0.4556,0.1667,0.4444,0.2778,0.65,0.5],[0.0333,0.2944,0.4278,0.2674,0.7,0.6],[0.4222,0.2133,0.5611,0.3507,0.7,0.7],[0,0,1,0.5647,0.5,0.4]],p:[[0,0,1,1.7708,0.5,0.35],[0.1458,0.125,0.7292,1.4583,0.6,0.3],[0.1042,0.6042,0.5208,1.0417,0.45,0.35],[0.4479,0.5625,0.5208,1.0417,0.5,0.35],[0.2292,1.0833,0.6875,1.375,0.6,0.25],[0.1979,1.2292,0.6875,1.375,0.55,0.3],[0,0,1,1.7708,0.5,0.35]]};
-  var BASE = { d: 'photo-d.webp', p: 'base-p.avif' };
+  var BASE = { d: 'photo-d.webp', p: 'base-p.avif', t: 'base-t.avif' };
+  VIEWS.t = VIEWS.p; // tablets held upright: the same views, from larger pictures
   var set = '', base = null, close = [], shown = -1, at = 0, raf = 0, marks = [], run = 0;
 
   function load(name, id, done) {
@@ -36,7 +37,7 @@
       return i === 0 ? y : i === stops.length - 1 ? y : tall.matches ? y + r.height - h : y + (r.height - h) / 2;
     });
     shown = -1;
-    var want = tall.matches ? 'p' : 'd';
+    var want = !tall.matches ? 'd' : innerWidth < 600 ? 'p' : 't';
     if (want !== set) { set = want; base = null; close = []; if (document.readyState === 'complete') loadAll(); }
     wake();
   }
