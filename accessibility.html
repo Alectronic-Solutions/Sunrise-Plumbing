@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-RyV0eu99WSTy2M7xZoc75ZtfE1xV8s6A/8FUOoYLVME='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://demo-chat-preview.alecit-b101.workers.dev; worker-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accessibility | Sunrise Plumbing</title>
+<meta name="description" content="How the Sunrise Plumbing sample site works with a keyboard, a screen reader, larger text and less motion, and how it was checked.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://alectronic-solutions.github.io/Sunrise-Plumbing/accessibility.html">
+<meta name="theme-color" content="#0D1B2A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sunrise Plumbing">
+<meta property="og:url" content="https://alectronic-solutions.github.io/Sunrise-Plumbing/accessibility.html">
+<meta property="og:title" content="Accessibility | Sunrise Plumbing">
+<meta property="og:description" content="How the Sunrise Plumbing sample site works with a keyboard, a screen reader, larger text and less motion, and how it was checked.">
+<meta property="og:image" content="https://alectronic-solutions.github.io/Sunrise-Plumbing/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A two-story house cut open at dusk, showing every water and drain pipe">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/img/logo.svg" type="image/svg+xml">
+<link rel="preload" href="./assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function () {var root = document.documentElement, key = 'sample-bar', closed = false;try { closed = sessionStorage.getItem(key) === 'closed'; } catch (e) {}root.setAttribute('data-sample-bar', closed ? 'closed' : 'open');document.addEventListener('click', function (e) {var b = e.target.closest && e.target.closest('.sample-bar button');if (!b) return;root.setAttribute('data-sample-bar', 'closed');try { sessionStorage.setItem(key, 'closed'); } catch (err) {}var next = document.querySelector('header a, header button, main');if (next) {if (next.tagName === 'MAIN' && !next.hasAttribute('tabindex')) next.setAttribute('tabindex', '-1');next.focus({ preventScroll: true });}});})();</script>
+<link rel="stylesheet" href="./assets/css/site.css">
+</head>
+<body>
+<a href="#main" class="skip">Skip to main content</a>
+<aside class="sample-bar" aria-label="About this sample site">
+  <p><span class="sb-long">This is a sample site. Yours could look this good.</span><span class="sb-short">Sample site. Want one like it?</span></p>
+  <a href="sms:+12099207285"><span class="sb-long">Text Alec at (209) 920-7285</span><span class="sb-short">Text Alec</span></a>
+  <a class="sb-long" href="https://alectronicsolutions.com/">See what I build</a>
+  <button type="button" aria-label="Close the sample site bar"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</aside>
+<header class="top">
+<a href="./index.html" class="logo"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="22" fill="#C2410C"/><path d="M22 10 Q27 17 27 26 Q27 31 22 33 Q17 31 17 26 Q17 17 22 10Z" fill="#fff"/><path d="M12 18 Q14 14 16 12M32 18 Q30 14 28 12" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/><path d="M9 23 Q11 19 13 17M35 23 Q33 19 31 17" stroke="#FBBF24" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></svg><span>Sunrise Plumbing</span></a>
+<nav class="nav" aria-label="Main"><ul><li><a href="./services.html">Services</a></li><li><a href="./service-areas.html">Service areas</a></li><li><a href="./about.html">About</a></li><li><a href="./faq.html">FAQ</a></li><li><a href="./emergency-guide.html">Emergency guide</a></li><li><a href="./contact.html">Contact</a></li></ul></nav>
+<a href="tel:+12095550160" class="top__call"><span>Call day or night</span> (209)&nbsp;555-0160</a>
+<button type="button" class="menu" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="drawer" id="menu" aria-label="Menu" hidden><ul><li><a href="./services.html">Services</a></li><li><a href="./service-areas.html">Service areas</a></li><li><a href="./about.html">About</a></li><li><a href="./faq.html">FAQ</a></li><li><a href="./emergency-guide.html">Emergency guide</a></li><li><a href="./contact.html">Contact</a></li></ul><h2>Repairs</h2><ul><li><a href="./emergency-plumbing.html">Emergency plumbing</a></li><li><a href="./water-heater-repair.html">Water heaters</a></li><li><a href="./drain-cleaning.html">Drain cleaning</a></li><li><a href="./pipe-repair.html">Pipe repair and repiping</a></li><li><a href="./leak-detection.html">Leak detection and slab leaks</a></li><li><a href="./bathroom-plumbing.html">Bathroom plumbing</a></li><li><a href="./kitchen-plumbing.html">Kitchen plumbing</a></li><li><a href="./sewer-line.html">Sewer line service</a></li></ul></nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="head head--plain"><div class="head__text"><nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="./index.html">Home</a></li><li aria-current="page">Accessibility</li></ol></nav><h1>Accessibility</h1><p class="lead">Last checked <time datetime="2027-01-01">January 1, 2027</time></p></div></section><div class="wrap prose legal">
+  <section class="section">
+    <div class="container container--narrow">
+      <div class="legal-doc prose">
+        <h2>The standard we build to</h2>
+        <p>This site is built to the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA. That is the standard the Americans with Disabilities Act rule for public websites uses.</p>
+        <h2>What that means here</h2>
+        <ul>
+          <li>Everything works with a keyboard: the menu, the service pages, the form and the chat. The first press of Tab offers a link that skips the menu, and an outline always shows where you are.</li>
+          <li>Pages use real headings, lists and labels, and pictures that tell you something have a description.</li>
+          <li>Text stands out from its background by at least 4.5 to 1.</li>
+          <li>Text can be doubled in size, and the page fits a screen 320 pixels wide without sideways scrolling.</li>
+          <li>The phone number is a link on every page, so nobody has to use the form.</li>
+          <li>The film at the top of the home page has a pause button. If your device asks for less motion, it does not play and nothing slides into place.</li>
+        </ul>
+        <h2>How it was checked</h2>
+        <p>Every page was tested with axe, a tool that looks for accessibility mistakes, on phone and computer screens. We also went through the site with the keyboard alone, with larger text, with high contrast colors and with reduced motion.</p>
+        <h2>What has not been checked</h2>
+        <p>People who use a screen reader, voice control or a magnifier every day have not tried this site yet. Tools and our own checks can miss things that they would notice.</p>
+        <h2>If something gets in your way</h2>
+        <p>Sunrise Plumbing is made up, so its phone and email reach nobody. Write to the person who built the site at <a href="mailto:hello@alectronicsolutions.com">hello@alectronicsolutions.com</a> or text <a href="sms:+12099207285">(209)&nbsp;920-7285</a>, and say which page it was.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="foot">
+<div class="wrap foot__grid">
+<div><p class="foot__name">Sunrise Plumbing</p><p>Plumbing repairs for homes in and around Lodi, day and night. The price is the same at 2&nbsp;a.m. as at 2&nbsp;p.m.</p><p><a class="foot__tel" href="tel:+12095550160">(209)&nbsp;555-0160</a></p><p><a href="mailto:hello@sunriseplumbing.example">hello@sunriseplumbing.example</a><br>14 Sunrise Yard, Lodi, CA 95240<br>California C-36 license 000000 (placeholder)</p></div>
+<div><h2>Repairs</h2><ul><li><a href="./emergency-plumbing.html">Emergency plumbing</a></li><li><a href="./water-heater-repair.html">Water heaters</a></li><li><a href="./drain-cleaning.html">Drain cleaning</a></li><li><a href="./pipe-repair.html">Pipe repair and repiping</a></li><li><a href="./leak-detection.html">Leak detection and slab leaks</a></li><li><a href="./bathroom-plumbing.html">Bathroom plumbing</a></li><li><a href="./kitchen-plumbing.html">Kitchen plumbing</a></li><li><a href="./sewer-line.html">Sewer line service</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="./services.html">All services</a></li><li><a href="./service-areas.html">Service areas</a></li><li><a href="./index.html#offers">Offers</a></li><li><a href="./emergency-guide.html">Emergency guide</a></li><li><a href="./faq.html">FAQ</a></li><li><a href="./about.html">About</a></li><li><a href="./contact.html">Contact</a></li><li data-chat-slot></li><li><a href="./accessibility.html">Accessibility</a></li><li><a href="./privacy.html">Privacy</a></li><li><a href="./terms.html">Terms</a></li><li><a href="./sitemap.html">Sitemap</a></li></ul></div>
+</div>
+<p class="wrap foot__made">Fictional business and sample content. Designed and built by <a href="https://alectronicsolutions.com">Alectronic Solutions</a>.</p>
+</footer>
+<aside class="bar" aria-label="Call or ask"><a href="tel:+12095550160">Call (209)&nbsp;555-0160</a><button type="button" data-chat>Ask</button></aside>
+<script src="./assets/js/site.js" defer></script>
+<script src="./assets/js/life.js" defer></script>
+</body>
+</html>
