@@ -1,18 +1,11 @@
-/* ============================================================
-   SUNRISE PLUMBING: FORM JS
-   Validation, accessible errors, and an honest "nothing was sent" message
-
-   DEMO MODE: nothing is sent anywhere. To make the form live,
-   replace the last step of the submit handler with a fetch() to
-   your form service (Formspree, Web3Forms, Netlify Forms, or your
-   own endpoint) and change the message in contact.html.
-   ============================================================ */
+/* The estimate form: checks the answers, writes what is wrong under each field, then opens the
+   thank-you window (thank-you.js). Nothing is sent anywhere. For a live site, replace the last step
+   of the submit handler with a request to a form service. */
 
 (function () {
   'use strict';
 
   var form = document.getElementById('contact-form');
-  var sent = document.getElementById('sent');
   if (!form) return;
 
   var status = document.getElementById('form-status');
@@ -82,19 +75,6 @@
     }
     status.textContent = '';
 
-    /* Bots fill in every field, including the hidden one. Quietly "succeed". */
-    var trap = form.elements.company;
-    if (trap && trap.value) { form.reset(); return; }
-
-    form.hidden = true;
-    sent.hidden = false;
-    sent.focus();
-  });
-
-  sent.querySelector('[data-again]').addEventListener('click', function () {
-    form.reset();
-    sent.hidden = true;
-    form.hidden = false;
-    form.elements.name.focus();
+    window.thankYou(form);
   });
 })();

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-RyV0eu99WSTy2M7xZoc75ZtfE1xV8s6A/8FUOoYLVME='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://demo-chat-preview.alecit-b101.workers.dev; worker-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'"/>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Contact Sunrise Plumbing | Call 24/7 or Get an Estimate</title>
@@ -39,7 +39,7 @@
 <nav class="drawer" id="menu" aria-label="Menu" hidden><ul><li><a href="./services.html">Services</a></li><li><a href="./service-areas.html">Service areas</a></li><li><a href="./about.html">About</a></li><li><a href="./faq.html">FAQ</a></li><li><a href="./emergency-guide.html">Emergency guide</a></li><li><a href="./contact.html" aria-current="page">Contact</a></li></ul><h2>Repairs</h2><ul><li><a href="./emergency-plumbing.html">Emergency plumbing</a></li><li><a href="./water-heater-repair.html">Water heaters</a></li><li><a href="./drain-cleaning.html">Drain cleaning</a></li><li><a href="./pipe-repair.html">Pipe repair and repiping</a></li><li><a href="./leak-detection.html">Leak detection and slab leaks</a></li><li><a href="./bathroom-plumbing.html">Bathroom plumbing</a></li><li><a href="./kitchen-plumbing.html">Kitchen plumbing</a></li><li><a href="./sewer-line.html">Sewer line service</a></li></ul></nav>
 </header>
 <main id="main" tabindex="-1">
-<section class="head head--plain"><div class="head__text"><nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="./index.html">Home</a></li><li aria-current="page">Contact</li></ol></nav><h1>Call, or tell us what's going on</h1><p class="lead">For anything urgent, call. For estimates and work that can wait, send the form.</p></div></section><div class="wrap split split--form"><section aria-labelledby="fh"><h2 id="fh">Ask for a free estimate</h2><p>This is a sample site, so the form checks your answers but doesn't send them anywhere.</p><form id="contact-form" novalidate>
+<section class="head head--plain"><div class="head__text"><nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="./index.html">Home</a></li><li aria-current="page">Contact</li></ol></nav><h1>Call, or tell us what's going on</h1><p class="lead">For anything urgent, call. For estimates and work that can wait, send the form.</p></div></section><div class="wrap split split--form"><section aria-labelledby="fh"><h2 id="fh">Ask for a free estimate</h2><p>Fields marked <span class="required">*</span> are required. This is a sample site, so nothing you type is sent.</p><form id="contact-form" novalidate>
             <p class="form-status" id="form-status" role="alert"></p>
             <div class="pair">
               <div class="form-group">
@@ -95,26 +95,23 @@
               <textarea class="form-control" id="message" name="message" rows="5" aria-describedby="message-hint"></textarea>
               <p class="form-hint" id="message-hint">Where is the problem, when did it start, and is the water off? Mention any special offer here too.</p>
             </div>
-            <div class="hp-field" aria-hidden="true">
-              <label for="company">Leave this field empty</label>
-              <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
-            </div>
             <button type="submit" class="btn"> Send my request</button>
-            <p class="form-privacy"> We only use your details to reply to you. See our <a href="./privacy.html" class="link">privacy policy</a>.</p>
-          </form><div class="sent" id="sent" tabindex="-1" hidden><h2>Your form works. Nothing was sent.</h2><p>This is a sample website. On a real one, this message would land in the owner's inbox and you'd get a call back.</p><button type="button" class="btn btn--line" data-again>Fill it in again</button></div></section>
-<aside class="side" aria-label="Phone and address"><div class="side__in"><p class="side__big">Water spreading right now?</p><p>Skip the form.</p><a href="tel:+12095550160" class="btn btn--call">Call (209)&nbsp;555-0160</a><dl><div><dt>Phones</dt><dd>Day and night, every day</dd></div><div><dt>Office</dt><dd>14 Sunrise Yard, Lodi, CA 95240<br>Monday to Friday, 7&nbsp;a.m. to 6&nbsp;p.m.</dd></div><div><dt>Email</dt><dd><a href="mailto:hello@sunriseplumbing.example">hello@sunriseplumbing.example</a></dd></div></dl></div></aside></div>
+            <p class="form-privacy">This is a sample form. Nothing you type is sent or saved. See our <a href="./privacy.html" class="link">privacy page</a>.</p>
+          </form></section>
+<aside class="side" aria-label="Phone and address"><div class="side__in"><h2 class="side__big">Water spreading right now?</h2><p>Skip the form.</p><a href="tel:+12095550160" class="btn btn--call">Call (209)&nbsp;555-0160</a><dl><div><dt>Phones</dt><dd>Day and night, every day</dd></div><div><dt>Office</dt><dd>14 Sunrise Yard, Lodi, CA 95240<br>Monday to Friday, 7&nbsp;a.m. to 6&nbsp;p.m.</dd></div><div><dt>Email</dt><dd><a href="mailto:hello@sunriseplumbing.example">hello@sunriseplumbing.example</a></dd></div></dl></div></aside></div>
 </main>
 <footer class="foot">
 <div class="wrap foot__grid">
 <div><p class="foot__name">Sunrise Plumbing</p><p>Plumbing repairs for homes in and around Lodi, day and night. The price is the same at 2&nbsp;a.m. as at 2&nbsp;p.m.</p><p><a class="foot__tel" href="tel:+12095550160">(209)&nbsp;555-0160</a></p><p><a href="mailto:hello@sunriseplumbing.example">hello@sunriseplumbing.example</a><br>14 Sunrise Yard, Lodi, CA 95240<br>California C-36 license 000000 (placeholder)</p></div>
 <div><h2>Repairs</h2><ul><li><a href="./emergency-plumbing.html">Emergency plumbing</a></li><li><a href="./water-heater-repair.html">Water heaters</a></li><li><a href="./drain-cleaning.html">Drain cleaning</a></li><li><a href="./pipe-repair.html">Pipe repair and repiping</a></li><li><a href="./leak-detection.html">Leak detection and slab leaks</a></li><li><a href="./bathroom-plumbing.html">Bathroom plumbing</a></li><li><a href="./kitchen-plumbing.html">Kitchen plumbing</a></li><li><a href="./sewer-line.html">Sewer line service</a></li></ul></div>
-<div><h2>Company</h2><ul><li><a href="./services.html">All services</a></li><li><a href="./service-areas.html">Service areas</a></li><li><a href="./index.html#offers">Offers</a></li><li><a href="./emergency-guide.html">Emergency guide</a></li><li><a href="./faq.html">FAQ</a></li><li><a href="./about.html">About</a></li><li><a href="./contact.html">Contact</a></li><li><a href="./privacy.html">Privacy</a></li><li><a href="./terms.html">Terms</a></li><li><a href="./sitemap.html">Sitemap</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="./services.html">All services</a></li><li><a href="./service-areas.html">Service areas</a></li><li><a href="./index.html#offers">Offers</a></li><li><a href="./emergency-guide.html">Emergency guide</a></li><li><a href="./faq.html">FAQ</a></li><li><a href="./about.html">About</a></li><li><a href="./contact.html">Contact</a></li><li data-chat-slot></li><li><a href="./accessibility.html">Accessibility</a></li><li><a href="./privacy.html">Privacy</a></li><li><a href="./terms.html">Terms</a></li><li><a href="./sitemap.html">Sitemap</a></li></ul></div>
 </div>
 <p class="wrap foot__made">Fictional business and sample content. Designed and built by <a href="https://alectronicsolutions.com">Alectronic Solutions</a>.</p>
 </footer>
 <aside class="bar" aria-label="Call or ask"><a href="tel:+12095550160">Call (209)&nbsp;555-0160</a><button type="button" data-chat>Ask</button></aside>
 <script src="./assets/js/site.js" defer></script>
 <script src="./assets/js/life.js" defer></script>
+<script src="./assets/js/thank-you.js" defer></script>
 <script src="./assets/js/form.js" defer></script>
 </body>
 </html>

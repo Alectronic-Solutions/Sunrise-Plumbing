@@ -18,7 +18,7 @@
   var URL_ = 'https://demo-chat-preview.alecit-b101.workers.dev/chat', SITE = 'sunrise-plumbing';
   var STARTERS = ['My water heater is leaking. What do I do?', 'What does it cost to clear a drain?', 'How fast can you get to Lockeford?'];
   var talk = [{ role: 'assistant', content: 'Tell me what you see, hear or smell. I can tell you what to shut off, what it usually costs and how soon someone could be there.' }];
-  var box, log, input, title, send, waiting = false, opener;
+  var box, log, input, title, send, waiting = false, footerShows = false, opener;
   var phone = function () { return matchMedia('(max-width:767px)').matches; };
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
   function linked(p, text) {
@@ -61,16 +61,19 @@
     send.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
     box.querySelector('.chat__top button').onclick = function () { box.close(); };
     box.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.close(); });
-    box.addEventListener('close', function () { launcher.hidden = false; document.documentElement.style.overflow = ''; box.style.height = box.style.top = ''; requestAnimationFrame(function () { opener.focus(); }); });
+    box.addEventListener('close', function () { launcher.hidden = footerShows; document.documentElement.style.overflow = ''; box.style.height = box.style.top = ''; requestAnimationFrame(function () { opener.focus(); }); });
     if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); }
     render();
   }
   function open(e) {
     opener = e.currentTarget; if (!box) build(); if (box.open) return;
     if (phone()) { box.showModal(); title.focus(); document.documentElement.style.overflow = 'hidden'; fit(); }
-    else { launcher.hidden = true; opener = launcher; box.show(); input.focus(); }
+    else { launcher.hidden = true; box.show(); input.focus(); }
   }
   var launcher = el('button', 'ask', 'Ask a question'); launcher.type = 'button'; launcher.setAttribute('aria-haspopup', 'dialog');
   document.querySelector('.foot').after(launcher);
+  /* The same link sits in the footer. While that one is on screen, the tab at the bottom steps aside. */
+  var slot = document.querySelector('[data-chat-slot]'), again = el('button', '', 'Ask a question'); again.type = 'button'; again.setAttribute('aria-haspopup', 'dialog'); again.setAttribute('data-chat', ''); slot.append(again);
+  new IntersectionObserver(function (seen) { footerShows = seen[0].isIntersecting && document.activeElement !== launcher; launcher.hidden = footerShows || !!(box && box.open); }).observe(slot);
   [launcher].concat([].slice.call(document.querySelectorAll('[data-chat]'))).forEach(function (b) { b.addEventListener('click', open); });
 })();

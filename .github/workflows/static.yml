@@ -30,7 +30,7 @@ jobs:
       - name: Minify JS
         run: |
           for f in assets/js/*.js; do
-            npx --yes terser "$f" --compress --mangle --output "$f.min.js" && mv "$f.min.js" "$f"
+            npx --yes terser@5.51.4 "$f" --compress --mangle --output "$f.min.js" && mv "$f.min.js" "$f"
           done
       - name: Setup Pages
         uses: actions/configure-pages@v5
